@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miškoturgus — perkame mišką visoje Lietuvoje (koncepcija)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Spectral:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --spruce:#13241b; --moss:#24402d; --fern:#3f6b48; --lichen:#c9d19a;
+  --birch:#f4f5f0; --stone:#e6e9e1; --ink:#17201a; --muted:#56635a;
+  --resin:#e3a33b; --resin2:#c98a22; --paper:#fff; --r:14px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Onest",system-ui,sans-serif;color:var(--ink);background:var(--birch);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--resin);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,48px);font-weight:700;margin-bottom:14px}
+.lead{font-size:18.5px;color:var(--muted);max-width:60ch}
+section{padding:96px 0}
+.dark{background:var(--spruce);color:#fff}
+.dark .lead{color:#bfccbf}
+
+.concept{background:var(--resin);color:#1d1404;font-size:13.5px;padding:7px 24px;text-align:center;font-weight:500}
+.concept a{font-weight:700}
+
+header{position:sticky;top:0;z-index:50;background:rgba(19,36,27,.95);backdrop-filter:blur(8px);color:#fff}
+.hbar{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:"Spectral";font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo b span{color:var(--resin)}
+nav.main{display:flex;gap:22px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:15px;opacity:.85}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.langs{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.langs button{background:none;border:0;color:#fff;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;opacity:.7}
+.langs button[aria-pressed=true]{background:#fff;color:var(--spruce);opacity:1}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:10px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-resin{background:var(--resin);color:#1d1404}
+.btn-resin:hover{background:#f0b14a}
+.btn-line{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--spruce);color:#fff}
+.btn-dark:hover{background:var(--moss)}
+.hphone{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:15px;background:rgba(255,255,255,.08);padding:9px 14px;border-radius:10px}
+.burger{display:none;background:none;border:0;color:#fff;margin-left:auto;padding:8px}
+
+/* hero */
+.hero{position:relative;background:var(--spruce);color:#fff;overflow:hidden;padding:0}
+.hero svg.land{position:absolute;inset:auto 0 0 0;width:100%;height:62%;display:block}
+.hero .wrap{position:relative;padding-top:clamp(70px,10vw,130px);padding-bottom:clamp(190px,22vw,300px)}
+.hero h1{font-size:clamp(44px,7vw,88px);font-weight:800;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--lichen)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:50ch;margin:24px 0 32px;color:#d7e0d6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{position:relative;background:var(--moss);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
+.trust div{display:flex;flex-direction:column;gap:2px}
+.trust b{font-family:"Spectral";font-size:30px;font-weight:700;color:var(--lichen);line-height:1.1}
+.trust span{font-size:14.5px;color:#d0dccf}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.calc-side ul{list-style:none;margin-top:26px;display:grid;gap:14px}
+.calc-side li{display:flex;gap:12px}
+.calc-side li svg{flex:0 0 22px;margin-top:3px}
+.panel{background:var(--paper);border-radius:20px;padding:30px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -24px rgba(19,36,27,.35)}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.lbl b{color:var(--ink);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1px solid #cfd6cb;background:var(--paper);border-radius:999px;padding:8px 15px;font-size:15px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--spruce);border-color:var(--spruce);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--stone);padding:5px;border-radius:12px;margin-bottom:24px}
+.seg button{background:none;border:0;padding:11px 8px;border-radius:9px;font-weight:600;color:var(--muted);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.area{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--fern) var(--p,10%),#dfe4da var(--p,10%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--fern);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--fern)}
+.num{width:96px;border:1px solid #cfd6cb;border-radius:10px;padding:10px;font:inherit;font-weight:600;text-align:right}
+.result{background:var(--spruce);color:#fff;border-radius:16px;padding:22px 24px}
+.result small{display:block;color:#a9bba9;font-size:14px}
+.result .val{font-family:"Spectral";font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1.15;color:var(--lichen);font-variant-numeric:tabular-nums}
+.result .per{color:#cfdacd;font-size:14.5px;margin-top:4px}
+.result .warn{color:#f3d18f;font-size:15px}
+.fine{font-size:13.5px;color:var(--muted);margin:12px 0 18px}
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead-form input{border:1px solid #cfd6cb;border-radius:10px;padding:13px 14px;font:inherit;background:#fbfcfa;width:100%}
+.lead-form input:focus{outline:2px solid var(--fern);border-color:var(--fern)}
+.lead-form .full{grid-column:1/-1}
+.err{color:#b4321f;font-size:14px;min-height:18px}
+.ok{display:none;background:#eef4ea;border-radius:14px;padding:20px}
+.ok h3{font-size:24px;margin-bottom:6px}
+
+/* what we buy */
+.buy{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d5dbd1;border:1px solid #d5dbd1;border-radius:18px;overflow:hidden;margin-top:40px}
+.buy div{background:var(--paper);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.buy svg{width:34px;height:34px}
+.buy h3{font-family:"Onest";font-size:17px;font-weight:700;line-height:1.3}
+.buy p{font-size:15px;color:var(--muted)}
+.extra{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;color:var(--muted);font-size:15.5px}
+.extra span::before{content:"+ ";color:var(--fern);font-weight:700}
+
+/* compare */
+.cmp{margin-top:40px;border-radius:18px;overflow:hidden;background:var(--paper)}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;padding:16px 22px;vertical-align:top;border-bottom:1px solid #e3e7df}
+.cmp thead th{background:var(--moss);color:#fff;font-family:"Spectral";font-size:22px;font-weight:700}
+.cmp thead th:first-child{background:var(--spruce);width:24%}
+.cmp tbody th{font-weight:600;color:var(--muted);font-size:15px}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;position:relative}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:2px;background:repeating-linear-gradient(90deg,var(--lichen) 0 8px,transparent 8px 14px)}
+.step{position:relative;padding-right:22px}
+.step .n{width:48px;height:48px;border-radius:50%;background:var(--resin);color:#1d1404;font-family:"Spectral";font-weight:800;font-size:22px;display:grid;place-items:center;margin-bottom:18px;position:relative}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{color:#c4d0c4;font-size:15.5px}
+.step .t{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--lichen)}
+
+/* factors */
+.factors{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.flist{list-style:none;display:grid;gap:0;border-top:1px solid #d5dbd1}
+.flist li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #d5dbd1}
+.flist li span:last-child{color:var(--muted);font-size:14.5px;text-align:right}
+.rings{width:100%;max-width:420px;aspect-ratio:1}
+.cad{background:var(--stone);border-radius:16px;padding:22px;margin-top:26px;font-size:15.5px;color:var(--muted)}
+.cad b{color:var(--ink)}
+
+/* faq */
+.faq{max-width:860px;margin-top:36px}
+details{border-bottom:1px solid #d5dbd1}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:26px;color:var(--fern);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted);max-width:70ch}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.quote{font-family:"Spectral";font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:600}
+.sig{margin-top:18px;color:#c4d0c4}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.cbig{font-family:"Spectral";font-weight:800;font-size:clamp(34px,4.6vw,54px);text-decoration:none;display:block;margin:10px 0 6px}
+.clist{display:grid;gap:12px;margin-top:22px;color:var(--muted)}
+.clist b{color:var(--ink);font-weight:600}
+iframe.map{width:100%;height:380px;border:0;border-radius:18px;background:var(--stone)}
+
+footer{background:#0d1912;color:#9fb09f;padding:40px 0 90px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:#fff}
+.mbar{display:none}
+
+@media (max-width:980px){
+  nav.main,.hphone{display:none}
+  .burger{display:block}
+  header.open nav.main{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--spruce);padding:18px 24px 24px;gap:16px}
+  .calc,.factors,.about,.contact{grid-template-columns:1fr}
+  .buy{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .steps::before{display:none}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  section{padding:68px 0}
+  .rings{max-width:300px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,36,27,.97)}
+  .mbar .btn{justify-content:center;padding:13px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .panel{padding:22px}
+  .lead-form{grid-template-columns:1fr}
+  .buy{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .cmp th,.cmp td{padding:12px 12px;font-size:14.5px}
+  .cmp thead th{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">Koncepcija — tai ne oficiali „Miškoturgus“ svetainė. Paruošė Nikita · <a href="tel:+37061676205">+370 616 76 205</a></div>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="Miškoturgus">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#e3a33b" stroke-width="1.6"><ellipse cx="17" cy="17" rx="15" ry="14"/><ellipse cx="16.5" cy="17.5" rx="11" ry="10"/><ellipse cx="16" cy="18" rx="7" ry="6.4"/><ellipse cx="15.6" cy="18.3" rx="3.2" ry="2.8"/><path d="M17 3 L19 12" stroke-width="1.2"/></svg>
+      <b>Miško<span>turgus</span></b>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#buy" data-i="n1">Ką perkame</a>
+      <a href="#calc" data-i="n2">Miško kaina</a>
+      <a href="#process" data-i="n3">Kaip vyksta</a>
+      <a href="#faq" data-i="n4">Klausimai</a>
+      <a href="#contact" data-i="n5">Kontaktai</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Kalba"><button data-l="lt" aria-pressed="true">LT</button><button data-l="ru" aria-pressed="false">RU</button></div>
+    <a class="hphone" href="tel:+37068569306"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0685 69306</a>
+    <button class="burger" id="burger" aria-label="Meniu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="land" id="land" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1 data-i="h1">Perkame mišką <em>visoje Lietuvoje</em></h1>
+    <p data-i="hp">Nemokamai įvertiname, pasiūlymą pateikiame per 24 valandas, dokumentus sutvarkome patys ir sumokame dar prieš notarą.</p>
+    <div class="ctas">
+      <a class="btn btn-resin" href="#calc" data-i="hc1">Sužinoti miško kainą</a>
+      <a class="btn btn-line" href="tel:+37068569306" data-i="hc2">Skambinti 0685 69306</a>
+    </div>
+  </div>
+</section>
+<div class="trust">
+  <div class="wrap">
+    <div><b>20+</b><span data-i="t1">metų patirtis miškininkystėje</span></div>
+    <div><b data-i="t2b">Šimtai</b><span data-i="t2">nupirktų miško sklypų</span></div>
+    <div><b>24 h</b><span data-i="t3">ir turite kainos pasiūlymą</span></div>
+    <div><b>0 €</b><span data-i="t4">už apžiūrą ir dokumentus</span></div>
+  </div>
+</div>
+
+<section id="calc">
+  <div class="wrap calc">
+    <div class="calc-side">
+      <h2 data-i="c_h">Kiek vertas jūsų miškas?</h2>
+      <p class="lead" data-i="c_p">Pasirinkite medžių rūšį, brandumą ir plotą — iškart pamatysite orientacinę kainą. Tikslų pasiūlymą pateiksime per 24 valandas.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3f6b48" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg><span data-i="c_l1">Įvertinimas nemokamas ir niekuo neįpareigoja</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3f6b48" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg><span data-i="c_l2">Atvažiuojame apžiūrėti bet kurioje Lietuvos vietoje</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3f6b48" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg><span data-i="c_l3">Užtenka kadastro numerio — likusį darbą padarome mes</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl"><span data-i="c_sp">Vyraujantys medžiai</span></div>
+      <div class="chips" id="species"></div>
+      <div class="lbl"><span data-i="c_mat">Brandumas</span></div>
+      <div class="chips" id="mat"></div>
+      <div class="lbl"><span data-i="c_ar">Plotas</span><b id="haL">5 ha</b></div>
+      <div class="area"><input type="range" id="ha" min="1" max="100" step="1" value="5" aria-label="ha"><input class="num" id="haN" type="number" min="1" max="2000" value="5" aria-label="ha"></div>
+      <div class="lbl"><span data-i="c_deal">Ką parduodate</span></div>
+      <div class="seg" role="group"><button id="dL" aria-pressed="true" data-i="dL">Mišką su žeme</button><button id="dT" aria-pressed="false" data-i="dT">Tik medieną (iškirtimui)</button></div>
+      <div class="result" id="res" aria-live="polite"></div>
+      <p class="fine" data-i="c_fine">Orientacinė kaina pagal vidutines rinkos kainas. Tikslią sumą lemia medyno būklė, privažiavimas ir rinka — ją pateiksime po nemokamos apžiūros.</p>
+      <div id="leadBox">
+        <div class="lead-form">
+          <input class="full" id="cad" type="text" data-ph="ph_cad" placeholder="Kadastro arba unikalus Nr. (nebūtina)">
+          <input id="nm" type="text" autocomplete="name" data-ph="ph_nm" placeholder="Vardas">
+          <input id="ph" type="tel" autocomplete="tel" placeholder="+370">
+        </div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-dark" id="send" style="width:100%;justify-content:center" data-i="c_send">Gauti tikslų pasiūlymą per 24 val.</button>
+      </div>
+      <div class="ok" id="ok"><h3 data-i="ok_h">Ačiū! Paskambinsime per 24 valandas.</h3><p data-i="ok_p">Tai koncepcija — tikroje svetainėje užklausa su visais duomenimis iškart ateitų jums el. paštu ir SMS žinute.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="buy" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i="b_h">Ką perkame</h2>
+    <p class="lead" data-i="b_p">Brandų ir nebrandų, mažą ir didelį, prižiūrėtą ir apleistą. Kiekvieną sklypą vertiname atskirai.</p>
+    <div class="buy" id="buyGrid"></div>
+    <div class="extra"><span data-i="x1">Miškotvarkos projektų ruošimas</span><span data-i="x2">Nemokama apžiūra vietoje</span><span data-i="x3">Visus dokumentus tvarkome nemokamai</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i="v_h">Su žeme ar tik medieną?</h2>
+    <p class="lead" data-i="v_p">Du keliai — skirtingi mokesčiai ir pareigos. Padėsime išsirinkti, kas jums naudingiau.</p>
+    <div class="cmp"><table id="cmp"></table></div>
+  </div>
+</section>
+
+<section class="dark" id="process">
+  <div class="wrap">
+    <h2 data-i="p_h">Kaip vyksta pardavimas</h2>
+    <p class="lead" data-i="p_p">Nuo pirmo skambučio iki pinigų sąskaitoje — paprastai 2–4 savaitės. Pinigus gaunate dar prieš galutinį parašą pas notarą.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap factors">
+    <div>
+      <h2 data-i="f_h">Kas lemia miško kainą</h2>
+      <p class="lead" data-i="f_p">Brandūs pušynai ir eglynai vertinami brangiausiai. Bet kaina priklauso ne tik nuo medžių.</p>
+      <div class="cad" data-i="f_cad"><b>Apie kadastro vertę.</b> Registro pažymoje nurodyta vertė dažnai neatspindi rinkos. Ji gali sutapti su realia kaina tik mažesniuose (iki 10 ha) ir pilnai brandžiuose miškuose.</div>
+    </div>
+    <ul class="flist" id="flist"></ul>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i="q_h">Dažniausi klausimai</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap about">
+    <div>
+      <p class="quote" data-i="a_q">„Per 20 metų nupirkome šimtus miško sklypų visoje Lietuvoje. Kiekvieną vertiname atskirai, mokame rinkos kainą ir visus popierius sutvarkome patys.“</p>
+      <p class="sig">R. Jakimavičius · Miško invest ir partneriai</p>
+    </div>
+    <svg class="rings" viewBox="0 0 400 400" id="rings" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 data-i="k_h">Paskambinkite — atsiliepiame kasdien</h2>
+      <a class="cbig" href="tel:+37068569306">0685 69306</a>
+      <div class="clist">
+        <div><b data-i="k_hrs">I–VII, 8:00–21:00</b></div>
+        <div data-i="k_addr">Biuras: A. Baranausko a. 1, Anykščiai</div>
+        <div data-i="k_reg">Perkame visoje Lietuvoje — atvažiuojame patys</div>
+        <div><a href="https://www.facebook.com/miskoturgus/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-dark" href="#calc" data-i="k_b">Įvertinti mišką internetu</a></p>
+    </div>
+    <iframe class="map" loading="lazy" title="Anykščiai" src="https://maps.google.com/maps?q=A.%20Baranausko%20a.%201,%20Anyk%C5%A1%C4%8Diai&z=14&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2016–2026 Miško invest ir partneriai, R. Jakimavičius · IV pažyma Nr. 179949</div>
+    <div data-i="foot">Koncepcija: Nikita, <a href="tel:+37061676205">+370 616 76 205</a></div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn btn-line" href="tel:+37068569306" data-i="m_call">Skambinti</a><a class="btn btn-resin" href="#calc" data-i="m_calc">Miško kaina</a></div>
+
+<script>
+const T={
+lt:{concept:'Koncepcija — tai ne oficiali „Miškoturgus“ svetainė. Paruošė Nikita · <a href="tel:+37061676205">+370 616 76 205</a>',n1:'Ką perkame',n2:'Miško kaina',n3:'Kaip vyksta',n4:'Klausimai',n5:'Kontaktai',
+h1:'Perkame mišką <em>visoje Lietuvoje</em>',hp:'Nemokamai įvertiname, pasiūlymą pateikiame per 24 valandas, dokumentus sutvarkome patys ir sumokame dar prieš notarą.',hc1:'Sužinoti miško kainą',hc2:'Skambinti 0685 69306',
+t1:'metų patirtis miškininkystėje',t2b:'Šimtai',t2:'nupirktų miško sklypų',t3:'ir turite kainos pasiūlymą',t4:'už apžiūrą ir dokumentus',
+c_h:'Kiek vertas jūsų miškas?',c_p:'Pasirinkite medžių rūšį, brandumą ir plotą — iškart pamatysite orientacinę kainą. Tikslų pasiūlymą pateiksime per 24 valandas.',c_l1:'Įvertinimas nemokamas ir niekuo neįpareigoja',c_l2:'Atvažiuojame apžiūrėti bet kurioje Lietuvos vietoje',c_l3:'Užtenka kadastro numerio — likusį darbą padarome mes',
+c_sp:'Vyraujantys medžiai',c_mat:'Brandumas',c_ar:'Plotas',c_deal:'Ką parduodate',dL:'Mišką su žeme',dT:'Tik medieną (iškirtimui)',
+sp:['Pušynas','Eglynas','Beržynas','Juodalksnynas','Drebulynas','Mišrus miškas'],mat:['Brandus','Pribręstantis','Jaunuolynas'],
+r_lbl:'Orientacinė kaina',r_per:'≈ {x} € už hektarą',r_warn:'Nebrandų mišką perkame su žeme — pasirinkite „Mišką su žeme“ arba paskambinkite, įvertinsime individualiai.',
+c_fine:'Orientacinė kaina pagal vidutines rinkos kainas. Tikslią sumą lemia medyno būklė, privažiavimas ir rinka — ją pateiksime po nemokamos apžiūros.',
+ph_cad:'Kadastro arba unikalus Nr. (nebūtina)',ph_nm:'Vardas',c_send:'Gauti tikslų pasiūlymą per 24 val.',err:'Įveskite vardą ir telefono numerį',ok_h:'Ačiū! Paskambinsime per 24 valandas.',ok_p:'Tai koncepcija — tikroje svetainėje užklausa su visais duomenimis iškart ateitų jums el. paštu ir SMS žinute.',
+b_h:'Ką perkame',b_p:'Brandų ir nebrandų, mažą ir didelį, prižiūrėtą ir apleistą. Kiekvieną sklypą vertiname atskirai.',
+buy:[['Mišką su žeme','Nuosavybė pereina pirkėjui, visa suma sumokama iš karto.'],['Mišką iškirtimui','Žemė lieka jums — parduodate tik medieną.'],['Nebrandų mišką','Jaunuolynai ir pribręstantys medynai — su žeme.'],['Dalinai kirstą mišką','Vertiname tai, kas liko, ir perspektyvą.'],['Apleistą mišką','Neprižiūrėtas ar užžėlęs — irgi turi vertę.'],['Mažus sklypus','Perkame nuo 1 hektaro.'],['Bendrasavininkų mišką','Padedame surinkti visų savininkų sutikimus.'],['Visoje Lietuvoje','Nuo Klaipėdos iki Zarasų — atvažiuojame patys.']],
+x1:'Miškotvarkos projektų ruošimas',x2:'Nemokama apžiūra vietoje',x3:'Visus dokumentus tvarkome nemokamai',
+v_h:'Su žeme ar tik medieną?',v_p:'Du keliai — skirtingi mokesčiai ir pareigos. Padėsime išsirinkti, kas jums naudingiau.',
+cmpH:['','Miškas su žeme','Tik mediena (iškirtimui)'],
+cmp:[['Nuosavybė','Pereina pirkėjui','Žemė lieka jums — galėsite ją parduoti ar perleisti vėliau'],['Atsiskaitymas','Visa sutarta suma iš karto','Pasirašius žaliavinio miško pirkimo–pardavimo sutartį, pavedimu'],['Pajamų mokestis (GPM)','Nemokamas, jei turtą valdėte ilgiau nei 10 metų','15 % — išskaičiuoja ir sumoka pirkėjas'],['Atkūrimas','Miško priežiūra ir atsodinimas — nebe jūsų rūpestis','Iškirstą plotą reikės atsodinti jums'],['Kam tinka','Norintiems parduoti ir pamiršti','Norintiems išlaikyti žemę ateičiai']],
+p_h:'Kaip vyksta pardavimas',p_p:'Nuo pirmo skambučio iki pinigų sąskaitoje — paprastai 2–4 savaitės. Pinigus gaunate dar prieš galutinį parašą pas notarą.',
+steps:[['Skambutis ar užklausa','Paskambinkite arba užpildykite formą — užtenka kadastro numerio.','1 diena'],['Nemokamas įvertinimas','Apžiūrime mišką vietoje ir pateikiame kainos pasiūlymą.','per 24 val.'],['Sutartis ir 10 % avansas','Pasirašome preliminarią sutartį ir iškart sumokame avansą.','1-a savaitė'],['Notaras ir likusi suma','Dokumentus sutvarkome mes, likusią sumą pervedame prieš galutinį parašą.','2–4 savaitės']],
+f_h:'Kas lemia miško kainą',f_p:'Brandūs pušynai ir eglynai vertinami brangiausiai. Bet kaina priklauso ne tik nuo medžių.',
+f_cad:'<b>Apie kadastro vertę.</b> Registro pažymoje nurodyta vertė dažnai neatspindi rinkos. Ji gali sutapti su realia kaina tik mažesniuose (iki 10 ha) ir pilnai brandžiuose miškuose.',
+fl:[['Medžių rūšis ir amžius','pušis, eglė — brangiausios'],['Medyno aukštis, skersmuo, tankumas','kiek ir kokios medienos'],['Augavietė ir reljefas','kaip lengva kirsti'],['Atstumas iki kelio','išvežimo kaštai'],['Medienos rinkos kainos','einamojo mėnesio vidurkis'],['Miško grupė','kokie kirtimai leidžiami'],['Perspektyva 5–20 metų','kada miškas subręs']],
+q_h:'Dažniausi klausimai',
+faq:[['Kaip parduoti mišką?','Paskambinkite arba užpildykite užklausą. Nemokamai įvertiname sklypą, pateikiame sąžiningą pasiūlymą, sutvarkome dokumentus ir sumokame visą sumą prieš galutinį pasirašymą pas notarą.'],['Kiek laiko užtrunka pardavimas?','Paprastai 2–4 savaites nuo pirmo kontakto. Per pirmą savaitę įvertiname ir pateikiame pasiūlymą.'],['Ar perkate nebrandų ir dalinai kirstą mišką?','Taip. Perkame brandų ir nebrandų, dalinai kirstą ir apleistą mišką — kiekvieną sklypą vertiname atskirai.'],['Ar perkate mišką iš bendrasavininkų?','Taip. Padedame surinkti visų bendrasavininkų sutikimus ir sutvarkome dokumentus.'],['Ar reikia mokėti mokesčius?','Pajamoms taikomas GPM, išskyrus atvejus, kai miškas paveldėtas ar valdomas ilgiau nei 10 metų. Rekomenduojame pasitarti su mokesčių specialistu.'],['Kas tvarko dokumentus?','Mes — nemokamai: parengiame sutartį, sutvarkome Registrų centro dokumentus ir notarinį sandorį. Jums lieka pasirašyti ir gauti pinigus.'],['Ar sumokate prieš pasirašant sutartį?','Taip. Pasirašius preliminarią sutartį sumokame 10 % avansą, o likusią sumą pervedame prieš galutinį parašą pas notarą.'],['Ar perkate visoje Lietuvoje?','Taip, visuose regionuose. Atvažiuojame nemokamai apžiūrėti miško vietoje.']],
+a_q:'„Per 20 metų nupirkome šimtus miško sklypų visoje Lietuvoje. Kiekvieną vertiname atskirai, mokame rinkos kainą ir visus popierius sutvarkome patys.“',
+k_h:'Paskambinkite — atsiliepiame kasdien',k_hrs:'I–VII, 8:00–21:00',k_addr:'Biuras: A. Baranausko a. 1, Anykščiai',k_reg:'Perkame visoje Lietuvoje — atvažiuojame patys',k_b:'Įvertinti mišką internetu',
+foot:'Koncepcija: Nikita, <a href="tel:+37061676205">+370 616 76 205</a>',m_call:'Skambinti',m_calc:'Miško kaina'},
+ru:{concept:'Концепт — это не официальный сайт «Miškoturgus». Подготовил Никита · <a href="tel:+37061676205">+370 616 76 205</a>',n1:'Что покупаем',n2:'Цена леса',n3:'Как проходит',n4:'Вопросы',n5:'Контакты',
+h1:'Покупаем лес <em>по всей Литве</em>',hp:'Бесплатно оценим, предложение — в течение 24 часов, документы оформим сами и заплатим ещё до нотариуса.',hc1:'Узнать цену леса',hc2:'Позвонить 0685 69306',
+t1:'лет опыта в лесном хозяйстве',t2b:'Сотни',t2:'купленных лесных участков',t3:'и у вас есть предложение цены',t4:'за осмотр и документы',
+c_h:'Сколько стоит ваш лес?',c_p:'Выберите породу деревьев, спелость и площадь — сразу увидите ориентировочную цену. Точное предложение дадим в течение 24 часов.',c_l1:'Оценка бесплатная и ни к чему не обязывает',c_l2:'Приезжаем на осмотр в любую точку Литвы',c_l3:'Достаточно кадастрового номера — остальное сделаем мы',
+c_sp:'Преобладающие деревья',c_mat:'Спелость',c_ar:'Площадь',c_deal:'Что продаёте',dL:'Лес с землёй',dT:'Только древесину (на вырубку)',
+sp:['Сосняк','Ельник','Березняк','Черноольшаник','Осинник','Смешанный лес'],mat:['Спелый','Приспевающий','Молодняк'],
+r_lbl:'Ориентировочная цена',r_per:'≈ {x} € за гектар',r_warn:'Неспелый лес покупаем с землёй — выберите «Лес с землёй» или позвоните, оценим индивидуально.',
+c_fine:'Ориентировочная цена по средним рыночным ценам. Точную сумму определяют состояние насаждения, подъезд и рынок — назовём её после бесплатного осмотра.',
+ph_cad:'Кадастровый или уникальный № (необязательно)',ph_nm:'Имя',c_send:'Получить точное предложение за 24 ч',err:'Введите имя и номер телефона',ok_h:'Спасибо! Позвоним в течение 24 часов.',ok_p:'Это концепт — на настоящем сайте запрос со всеми данными сразу пришёл бы вам на почту и по SMS.',
+b_h:'Что покупаем',b_p:'Спелый и неспелый, маленький и большой, ухоженный и заброшенный. Каждый участок оцениваем отдельно.',
+buy:[['Лес с землёй','Собственность переходит покупателю, вся сумма сразу.'],['Лес на вырубку','Земля остаётся вам — продаёте только древесину.'],['Неспелый лес','Молодняки и приспевающие насаждения — с землёй.'],['Частично вырубленный','Оцениваем то, что осталось, и перспективу.'],['Заброшенный лес','Неухоженный или заросший — тоже чего-то стоит.'],['Небольшие участки','Покупаем от 1 гектара.'],['Лес совладельцев','Поможем собрать согласия всех владельцев.'],['По всей Литве','От Клайпеды до Зарасай — приезжаем сами.']],
+x1:'Подготовка проектов лесоустройства',x2:'Бесплатный осмотр на месте',x3:'Все документы оформляем бесплатно',
+v_h:'С землёй или только древесину?',v_p:'Два пути — разные налоги и обязанности. Поможем выбрать, что вам выгоднее.',
+cmpH:['','Лес с землёй','Только древесина (на вырубку)'],
+cmp:[['Собственность','Переходит покупателю','Земля остаётся вам — сможете продать или передать её позже'],['Расчёт','Вся согласованная сумма сразу','При подписании договора купли-продажи леса на корню, переводом'],['Подоходный налог (GPM)','Не платится, если владели больше 10 лет','15 % — удерживает и платит покупатель'],['Восстановление','Уход и посадка леса — уже не ваша забота','Вырубленный участок нужно будет засадить вам'],['Кому подходит','Тем, кто хочет продать и забыть','Тем, кто хочет сохранить землю на будущее']],
+p_h:'Как проходит продажа',p_p:'От первого звонка до денег на счёте — обычно 2–4 недели. Деньги получаете ещё до финальной подписи у нотариуса.',
+steps:[['Звонок или заявка','Позвоните или заполните форму — достаточно кадастрового номера.','1 день'],['Бесплатная оценка','Осматриваем лес на месте и даём предложение цены.','за 24 ч'],['Договор и аванс 10 %','Подписываем предварительный договор и сразу платим аванс.','1-я неделя'],['Нотариус и остаток','Документы оформляем мы, остаток переводим до финальной подписи.','2–4 недели']],
+f_h:'Что влияет на цену леса',f_p:'Дороже всего ценятся спелые сосняки и ельники. Но цена зависит не только от деревьев.',
+f_cad:'<b>О кадастровой стоимости.</b> Стоимость в выписке из регистра часто не отражает рынок. Она может совпасть с реальной ценой только в небольших (до 10 га) и полностью спелых лесах.',
+fl:[['Порода и возраст деревьев','сосна и ель — дороже всего'],['Высота, диаметр, густота','сколько и какой древесины'],['Условия произрастания и рельеф','насколько легко рубить'],['Расстояние до дороги','стоимость вывоза'],['Рыночные цены на древесину','среднее за текущий месяц'],['Группа леса','какие рубки разрешены'],['Перспектива на 5–20 лет','когда лес созреет']],
+q_h:'Частые вопросы',
+faq:[['Как продать лес?','Позвоните или заполните заявку. Бесплатно оценим участок, сделаем честное предложение, оформим документы и заплатим всю сумму до финальной подписи у нотариуса.'],['Сколько длится продажа?','Обычно 2–4 недели с первого контакта. В первую неделю оцениваем и делаем предложение.'],['Покупаете неспелый и частично вырубленный лес?','Да. Покупаем спелый и неспелый, частично вырубленный и заброшенный лес — каждый участок оцениваем отдельно.'],['Покупаете лес у совладельцев?','Да. Поможем собрать согласия всех совладельцев и оформим документы.'],['Нужно ли платить налоги?','С дохода платится GPM, кроме случаев, когда лес унаследован или им владели больше 10 лет. Советуем проконсультироваться со специалистом по налогам.'],['Кто оформляет документы?','Мы — бесплатно: готовим договор, документы Регистрового центра и нотариальную сделку. Вам остаётся подписать и получить деньги.'],['Платите до подписания договора?','Да. После предварительного договора платим аванс 10 %, остаток переводим до финальной подписи у нотариуса.'],['Покупаете по всей Литве?','Да, во всех регионах. Приезжаем бесплатно осмотреть лес на месте.']],
+a_q:'«За 20 лет мы купили сотни лесных участков по всей Литве. Каждый оцениваем отдельно, платим рыночную цену и все бумаги оформляем сами.»',
+k_h:'Позвоните — отвечаем каждый день',k_hrs:'Пн–вс, 8:00–21:00',k_addr:'Офис: A. Baranausko a. 1, Аникщяй',k_reg:'Покупаем по всей Литве — приезжаем сами',k_b:'Оценить лес онлайн',
+foot:'Концепт: Никита, <a href="tel:+37061676205">+370 616 76 205</a>',m_call:'Позвонить',m_calc:'Цена леса'}
+};
+/* price model: €/ha for mature forest with land (indicative, to be calibrated with the owner) */
+const BASE=[8500,9000,6000,5500,5000,7500], MATF=[1,.6,.3], LAND=1800;
+let L='lt',s={sp:0,m:0,ha:5,deal:'L'};
+const $=id=>document.getElementById(id);
+const nf=n=>Math.round(n).toLocaleString(L==='ru'?'ru-RU':'lt-LT');
+
+function chips(box,arr,key){box.innerHTML='';arr.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',s[key]===i);b.onclick=()=>{s[key]=i;chips(box,arr,key);calc()};box.appendChild(b)})}
+function calc(){
+  const t=T[L],ha=s.ha;$('haL').textContent=ha+' ha';
+  $('ha').style.setProperty('--p',(Math.min(ha,100)-1)/99*100+'%');
+  let per;
+  if(s.deal==='T'){ if(s.m!==0){$('res').innerHTML=`<small>${t.r_lbl}</small><div class="warn">${t.r_warn}</div>`;return} per=BASE[s.sp]-LAND; }
+  else per=BASE[s.sp]*MATF[s.m];
+  const lo=Math.round(per*ha*.8/100)*100, hi=Math.round(per*ha*1.2/100)*100;
+  $('res').innerHTML=`<small>${t.r_lbl}</small><div class="val">${nf(lo)} – ${nf(hi)} €</div><div class="per">${t.r_per.replace('{x}',nf(per))}</div>`;
+}
+$('ha').oninput=e=>{s.ha=+e.target.value;$('haN').value=s.ha;calc()};
+$('haN').oninput=e=>{let v=Math.max(1,Math.min(2000,+e.target.value||1));s.ha=v;$('ha').value=Math.min(v,100);calc()};
+$('dL').onclick=()=>{s.deal='L';$('dL').setAttribute('aria-pressed',true);$('dT').setAttribute('aria-pressed',false);calc()};
+$('dT').onclick=()=>{s.deal='T';$('dT').setAttribute('aria-pressed',true);$('dL').setAttribute('aria-pressed',false);calc()};
+$('send').onclick=()=>{const n=$('nm').value.trim(),p=$('ph').value.replace(/\D/g,'');if(!n||p.length<6){$('err').textContent=T[L].err;return}$('err').textContent='';$('leadBox').style.display='none';$('ok').style.display='block'};
+
+const ICONS=[
+'<path d="M17 4l-6 10h4l-5 8h14l-5-8h4z"/><path d="M4 26h26"/>',
+'<path d="M8 26V14M8 14l-4 6M8 14l4 6"/><path d="M15 20l12-8M23 26h-8"/><circle cx="25" cy="12" r="2"/>',
+'<path d="M17 26V18M17 18c-5 0-6-6-6-6s6 0 6 6zM17 16c4 0 5-5 5-5s-5 0-5 5z"/>',
+'<path d="M6 26V12l-3 5M6 12l3 5M16 26v-4M22 26V10l-3 5M22 10l3 5"/><circle cx="16" cy="21" r="2"/>',
+'<path d="M4 26c4-2 6-8 10-8s5 6 9 6 5-3 7-4"/><path d="M9 18l-2-6M20 18l1-7"/>',
+'<rect x="6" y="8" width="20" height="16" rx="1"/><path d="M6 14h8v10"/>',
+'<circle cx="11" cy="11" r="4"/><circle cx="22" cy="11" r="4"/><path d="M4 26c0-4 3-7 7-7s7 3 7 7M15 26c0-4 3-7 7-7s7 3 7 7"/>',
+'<path d="M10 5c-3 3-5 6-5 9 0 5 4 8 4 12M22 4c3 4 6 7 6 11 0 4-3 7-3 11"/><circle cx="16" cy="15" r="3"/>'];
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.innerHTML=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  chips($('species'),t.sp,'sp');chips($('mat'),t.mat,'m');calc();
+  $('buyGrid').innerHTML=t.buy.map((b,i)=>`<div><svg viewBox="0 0 32 32" fill="none" stroke="#3f6b48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
+  $('cmp').innerHTML=`<thead><tr>${t.cmpH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.cmp.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>`;
+  $('steps').innerHTML=t.steps.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p><span class="t">${x[2]}</span></div>`).join('');
+  $('flist').innerHTML=t.fl.map(f=>`<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join('');
+  $('faqList').innerHTML=t.faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('mt_l',L)}catch(e){}render()});
+try{const v=localStorage.getItem('mt_l');if(v&&T[v])L=v}catch(e){}
+
+/* hero landscape: layered spruce ridges + contour lines (drawn once) */
+(function(){
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const svg=$('land');let out='';
+  for(let i=0;i<9;i++){const y=60+i*34;let d=`M0 ${y}`;for(let x=0;x<=1600;x+=80){d+=` Q${x+40} ${y+(rnd()-.5)*40} ${x+80} ${y+(rnd()-.5)*22}`}out+=`<path d="${d}" fill="none" stroke="#c9d19a" stroke-opacity=".07" stroke-width="1.2"/>`}
+  const layers=[['#1b3224',330,46,.8,.9],['#223c2b',380,62,1,.85],['#2b4a35',440,84,1.25,.8],['#0f1d16',515,120,1.6,.75]];
+  layers.forEach(([c,base,h,sc,gap])=>{
+    let g=`<rect x="0" y="${base}" width="1600" height="${560-base}" fill="${c}"/>`;let x=-20;
+    while(x<1640){const hh=h*(.6+rnd()*.8),w=hh*.42,ridge=base-Math.sin(x/300)*14+4;
+      const tiers=3+Math.floor(rnd()*2);let pts='';
+      for(let t=0;t<tiers;t++){const top=ridge-hh+t*(hh/(tiers+.4)),bot=top+hh/tiers*1.15,ww=w*(.45+t*.55/tiers)*1.1;
+        pts+=`<polygon points="${(x).toFixed(1)},${top.toFixed(1)} ${(x+ww).toFixed(1)},${bot.toFixed(1)} ${(x-ww).toFixed(1)},${bot.toFixed(1)}"/>`}
+      g+=pts;x+=w*(gap+rnd()*.9)}
+    out+=`<g fill="${c}">${g}</g>`});
+  svg.innerHTML=out;
+  /* tree rings */
+  let r='';seed=3;const cx=200,cy=205;
+  for(let k=1;k<=26;k++){const R=k*7.2+rnd()*2;let d='';for(let a=0;a<=360;a+=10){const rr=R*(1+.05*Math.sin((a+k*13)*Math.PI/90)+(rnd()-.5)*.02);const px=cx+rr*Math.cos(a*Math.PI/180),py=cy+rr*.94*Math.sin(a*Math.PI/180);d+=(a?' L':'M')+px.toFixed(1)+' '+py.toFixed(1)}r+=`<path d="${d}Z" fill="none" stroke="${k%5===0?'#e3a33b':'#c9d19a'}" stroke-opacity="${k%5===0?.9:.35}" stroke-width="${k%5===0?1.6:1}"/>`}
+  r+=`<path d="M${cx} ${cy} L${cx+30} ${cy-180}" stroke="#c9d19a" stroke-opacity=".35"/>`;
+  $('rings').innerHTML=r;
+})();
+$('burger').onclick=()=>{const o=$('hdr').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>$('hdr').classList.remove('open'));
+render();
+</script>
+</body>
+</html>
